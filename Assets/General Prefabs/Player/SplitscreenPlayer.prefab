@@ -822,7 +822,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 833fa3eb9378cd4438de76e553b09efb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerMovement: {fileID: 4029194333597442243}
+  playerTankPhysics: {fileID: 4029194333597442243}
   fovOverSpeed:
     serializedVersion: 2
     m_Curve:
@@ -2305,7 +2305,7 @@ MonoBehaviour:
   interactablesAudio: {fileID: 11400000, guid: 4871c47712b76774094042e09c877fb0, type: 2}
   grapplePos: {fileID: 5726569465117581899}
   canonPos: {fileID: 7682779869942392791}
-  playerMovement: {fileID: 4029194333597442243}
+  playerTankPhysics: {fileID: 4029194333597442243}
 --- !u!114 &576007681794308752
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3910,6 +3910,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: dd886f6a7dd6b894c816a89a45a20389, type: 2}
     - target: {fileID: 1190294809971077608, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: TankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 1190294809971077608, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 1190294809971077608, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 4029194333597442243}
@@ -3917,6 +3925,18 @@ PrefabInstance:
       propertyPath: vehicleRigidBody
       value: 
       objectReference: {fileID: 8035972993285117548}
+    - target: {fileID: 1190294809971077608, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: playerTankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 1244799035067336724, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: TankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 1244799035067336724, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
     - target: {fileID: 1244799035067336724, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: playerMovement
       value: 
@@ -3925,6 +3945,18 @@ PrefabInstance:
       propertyPath: vehicleRigidBody
       value: 
       objectReference: {fileID: 8035972993285117548}
+    - target: {fileID: 1244799035067336724, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: playerTankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 1596951640107890928, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: TankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 1596951640107890928, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
     - target: {fileID: 1596951640107890928, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: playerMovement
       value: 
@@ -3933,11 +3965,23 @@ PrefabInstance:
       propertyPath: vehicleRigidBody
       value: 
       objectReference: {fileID: 8035972993285117548}
+    - target: {fileID: 1596951640107890928, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: playerTankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
     - target: {fileID: 1686579520837698914, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: dd886f6a7dd6b894c816a89a45a20389, type: 2}
     - target: {fileID: 1770013986917345768, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: TankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 1770013986917345768, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 1770013986917345768, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 4029194333597442243}
@@ -3945,6 +3989,18 @@ PrefabInstance:
       propertyPath: vehicleRigidBody
       value: 
       objectReference: {fileID: 8035972993285117548}
+    - target: {fileID: 1770013986917345768, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: playerTankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 1868152993944419352, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: TankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 1868152993944419352, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
     - target: {fileID: 1868152993944419352, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: playerMovement
       value: 
@@ -3953,6 +4009,10 @@ PrefabInstance:
       propertyPath: vehicleRigidBody
       value: 
       objectReference: {fileID: 8035972993285117548}
+    - target: {fileID: 1868152993944419352, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: playerTankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
     - target: {fileID: 2173866793433292976, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -3966,6 +4026,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: dd886f6a7dd6b894c816a89a45a20389, type: 2}
     - target: {fileID: 3043658276525627758, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: TankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 3043658276525627758, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 3043658276525627758, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 4029194333597442243}
@@ -3973,6 +4041,18 @@ PrefabInstance:
       propertyPath: vehicleRigidBody
       value: 
       objectReference: {fileID: 8035972993285117548}
+    - target: {fileID: 3043658276525627758, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: playerTankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 3502056488544030435, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: TankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 3502056488544030435, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
     - target: {fileID: 3502056488544030435, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: playerMovement
       value: 
@@ -3981,6 +4061,10 @@ PrefabInstance:
       propertyPath: vehicleRigidBody
       value: 
       objectReference: {fileID: 8035972993285117548}
+    - target: {fileID: 3502056488544030435, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: playerTankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
     - target: {fileID: 3993885023240753109, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: m_Name
       value: Treads
@@ -3990,6 +4074,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: dd886f6a7dd6b894c816a89a45a20389, type: 2}
     - target: {fileID: 4959333947098496069, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: TankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 4959333947098496069, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 4959333947098496069, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 4029194333597442243}
@@ -3997,11 +4089,23 @@ PrefabInstance:
       propertyPath: vehicleRigidBody
       value: 
       objectReference: {fileID: 8035972993285117548}
+    - target: {fileID: 4959333947098496069, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: playerTankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
     - target: {fileID: 6160528179774055788, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: dd886f6a7dd6b894c816a89a45a20389, type: 2}
     - target: {fileID: 6341092458087300079, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: TankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 6341092458087300079, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 6341092458087300079, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 4029194333597442243}
@@ -4009,11 +4113,23 @@ PrefabInstance:
       propertyPath: vehicleRigidBody
       value: 
       objectReference: {fileID: 8035972993285117548}
+    - target: {fileID: 6341092458087300079, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: playerTankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
     - target: {fileID: 6855294519951808993, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: dd886f6a7dd6b894c816a89a45a20389, type: 2}
     - target: {fileID: 7019385386470989128, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: TankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 7019385386470989128, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 7019385386470989128, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 4029194333597442243}
@@ -4021,10 +4137,22 @@ PrefabInstance:
       propertyPath: vehicleRigidBody
       value: 
       objectReference: {fileID: 8035972993285117548}
+    - target: {fileID: 7019385386470989128, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: playerTankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
     - target: {fileID: 7141824633149891425, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: dd886f6a7dd6b894c816a89a45a20389, type: 2}
+    - target: {fileID: 7611789600941627389, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: TankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 7611789600941627389, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
     - target: {fileID: 7611789600941627389, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: playerMovement
       value: 
@@ -4033,6 +4161,10 @@ PrefabInstance:
       propertyPath: vehicleRigidBody
       value: 
       objectReference: {fileID: 8035972993285117548}
+    - target: {fileID: 7611789600941627389, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: playerTankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
     - target: {fileID: 7711945463106196798, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -4078,6 +4210,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8415789642553747469, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: TankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 8415789642553747469, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 8415789642553747469, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 4029194333597442243}
@@ -4085,6 +4225,10 @@ PrefabInstance:
       propertyPath: vehicleRigidBody
       value: 
       objectReference: {fileID: 8035972993285117548}
+    - target: {fileID: 8415789642553747469, guid: c172302a3c041f647886c9fd94b2d03e, type: 3}
+      propertyPath: playerTankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6002,11 +6146,19 @@ PrefabInstance:
       value: Smoke Screen
       objectReference: {fileID: 0}
     - target: {fileID: 5269530674700081160, guid: 5adcf7b8c5ea3e645825ae6a30c72eb7, type: 3}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 5269530674700081160, guid: 5adcf7b8c5ea3e645825ae6a30c72eb7, type: 3}
       propertyPath: meterTopSpeed
       value: 135
       objectReference: {fileID: 0}
     - target: {fileID: 5269530674700081160, guid: 5adcf7b8c5ea3e645825ae6a30c72eb7, type: 3}
       propertyPath: playerMovement
+      value: 
+      objectReference: {fileID: 4029194333597442243}
+    - target: {fileID: 5269530674700081160, guid: 5adcf7b8c5ea3e645825ae6a30c72eb7, type: 3}
+      propertyPath: playerTankPhysics
       value: 
       objectReference: {fileID: 4029194333597442243}
     - target: {fileID: 7232532604337937581, guid: 5adcf7b8c5ea3e645825ae6a30c72eb7, type: 3}

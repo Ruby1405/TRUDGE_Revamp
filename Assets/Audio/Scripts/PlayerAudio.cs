@@ -19,7 +19,7 @@ public class PlayerAudio : MonoBehaviour
     [SerializeField] private GameObject grapplePos;
     [SerializeField] private GameObject canonPos;
 
-    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField] private PlayerTankPhysics playerTankPhysics;
 
     // Checks
     private bool hasGrapple;
@@ -51,7 +51,7 @@ public class PlayerAudio : MonoBehaviour
 
     private void LateUpdate()
     {
-        engineInstance.setParameterByName("RPM", playerMovement.GetNormalizedSpeed());
+        engineInstance.setParameterByName("RPM", playerTankPhysics.GetNormalizedSpeed());
     }
 
     private void OnDisable()

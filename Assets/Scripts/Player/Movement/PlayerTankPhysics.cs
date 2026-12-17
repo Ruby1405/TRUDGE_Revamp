@@ -1,8 +1,7 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerTankPhysics : Tankphysics
 {
     #region Component refs
     [SerializeField] private Rigidbody rb;
@@ -108,9 +107,9 @@ public class PlayerMovement : MonoBehaviour
         moveInputVector.y = Mathf.Clamp((accelerationInput ? 1 : 0) - (reversingInput ? 1 : 0), -1f, 1f);
     }
     
-    public void FixedUpdate()
+    public override void FixedUpdate()
     {
-        // ProcessRayCasts();
+        base.FixedUpdate();
         groundSample = groundNormalSampling.Sample();
         ProcessAnimation();
         ProcessMovement();
@@ -147,7 +146,7 @@ public class PlayerMovement : MonoBehaviour
         }
         groundHeight = groundHeight/groPoiCount - transform.position.y;
         if (groundHeight >= 0)
-        rotationRoot.localPosition = new Vector3(0,Mathf.Lerp(rotationRoot.localPosition.y,groundHeight,Time.deltaTime*5),0);
+            rotationRoot.localPosition = new Vector3(0,Mathf.Lerp(rotationRoot.localPosition.y,groundHeight,Time.deltaTime*5),0);
     }
     private void ProcessMovement()
     {
@@ -212,7 +211,7 @@ public class PlayerMovement : MonoBehaviour
         // Forward friction
         float forwardVel = Vector3.Dot(rotationRoot.forward, rb.linearVelocity);
         // Don't apply if tank is accelerating
-        if (Mathf.Sign(forwardVel) != moveInputVector.y)
+        if (Mathf.Sign(forwardVel) != Mathf.Sign(moveInputVector.y))
         {
             rb.AddForce(
                 rotationRoot.forward * (-1 * maxForwardFriction * Mathf.Clamp(forwardVel / velocityForMaxForwardFriction, -1, 1)),
@@ -292,7 +291,7 @@ public class PlayerMovement : MonoBehaviour
             Gizmos.color = Color.yellow;
             float forwardVel = Vector3.Dot(rotationRoot.forward, rb.linearVelocity);
             // Don't apply if tank is accelerating
-            if (Mathf.Sign(forwardVel) != moveInputVector.y)
+            if (Mathf.Sign(forwardVel) != Mathf.Sign(moveInputVector.y))
             {
                 Gizmos.DrawLine(
                     transform.position,

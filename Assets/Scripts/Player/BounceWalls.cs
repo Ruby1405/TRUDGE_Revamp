@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class BounceWalls : MonoBehaviour
 {
-    private PlayerMovement movement;
+    private PlayerTankPhysics movement;
 
     [Header("Wall Bump Settings")]
     [SerializeField] private float minBumpForce = 30f;
@@ -11,7 +11,7 @@ public class BounceWalls : MonoBehaviour
 
     private void Start()
     {
-        movement = GetComponent<PlayerMovement>();
+        movement = GetComponent<PlayerTankPhysics>();
     }
     private void OnCollisionEnter(Collision collision)
     {

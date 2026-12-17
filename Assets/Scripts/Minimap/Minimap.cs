@@ -22,7 +22,7 @@ public class Minimap : MonoBehaviour
         raceData = FindFirstObjectByType<RaceController>();
         DrawTrack();
 
-        PlayerMovement[] players = FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None);
+        PlayerTankPhysics[] players = FindObjectsByType<PlayerTankPhysics>(FindObjectsSortMode.None);
         if(players.Length < 3)
         {
             RectTransform rect = minimapContainer.GetComponent<RectTransform>();

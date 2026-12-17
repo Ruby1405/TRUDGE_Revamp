@@ -29,7 +29,7 @@ public class Projectile : MonoBehaviour
         }
         else
         {
-            PlayerMovement shooterMove = shooter.GetComponent<PlayerMovement>();
+            PlayerTankPhysics shooterMove = shooter.GetComponent<PlayerTankPhysics>();
             if (shooterMove != null) currentSpeed = shooterMove.GetCurrentSpeed() + 10;
         }
         

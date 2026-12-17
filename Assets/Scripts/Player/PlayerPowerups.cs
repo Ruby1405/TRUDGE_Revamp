@@ -118,8 +118,8 @@ public class PlayerPowerups : MonoBehaviour
                 }
                 else
                 {
-                    GetComponent<PlayerMovement>().externalTopSpeedModifier += 0.05f;
-                    GetComponent<PlayerMovement>().AccelerationGasModifier += 0.015f;
+                    GetComponent<PlayerTankPhysics>().externalTopSpeedModifier += 0.05f;
+                    GetComponent<PlayerTankPhysics>().AccelerationGasModifier += 0.015f;
                 }
             }
         }
@@ -288,9 +288,9 @@ public class PlayerPowerups : MonoBehaviour
         type = null;
         usedPowerUp = false;
         PowerUpUIUpdate();
-        GetComponent<PlayerMovement>().externalTopSpeedModifier = 1f;
+        GetComponent<PlayerTankPhysics>().externalTopSpeedModifier = 1f;
         normalTopSpeedModifier = 1;
-        GetComponent<PlayerMovement>().AccelerationGasModifier = 1f;
+        GetComponent<PlayerTankPhysics>().AccelerationGasModifier = 1f;
         
         //gasTankCounter.text = "Gastanks: 0";
     }
@@ -320,9 +320,9 @@ public class PlayerPowerups : MonoBehaviour
 
         //Debug.Log("ExternalTopSpeed before changes: " + GetComponent<PlayerMovement>().externalTopSpeedModifier);
 
-        GetComponent<PlayerMovement>().externalTopSpeedModifier = 1f + (0.05f * gasTankAmount); //Halverar topspeed
+        GetComponent<PlayerTankPhysics>().externalTopSpeedModifier = 1f + (0.05f * gasTankAmount); //Halverar topspeed
         normalTopSpeedModifier = 1f + +(0.05f * gasTankAmount);
-        GetComponent<PlayerMovement>().AccelerationGasModifier = 1f + (0.015f * gasTankAmount); //Halverar topspeed
+        GetComponent<PlayerTankPhysics>().AccelerationGasModifier = 1f + (0.015f * gasTankAmount); //Halverar topspeed
         
 
         //Debug.Log("ExternalTopSpeed after changes: " + GetComponent<PlayerMovement>().externalTopSpeedModifier);
@@ -331,7 +331,7 @@ public class PlayerPowerups : MonoBehaviour
     IEnumerator Turbo()
     {
         usingTurbo = true;
-        var playerMovement = GetComponent<PlayerMovement>();
+        var playerMovement = GetComponent<PlayerTankPhysics>();
 
         var normalAccelerationModifier = playerMovement.externalAccelerationModifier;
         normalTopSpeedModifier = playerMovement.externalTopSpeedModifier;

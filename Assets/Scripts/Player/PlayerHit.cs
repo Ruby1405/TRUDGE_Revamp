@@ -46,7 +46,7 @@ public class PlayerHit : MonoBehaviour
         rb.linearVelocity = new Vector3(rb.linearVelocity.x * hitSpeedMultiplier, rb.linearVelocity.y, rb.linearVelocity.z * hitSpeedMultiplier);
         transform.root.GetComponentInChildren<Vibrations>().TriggerVibration(0.2f, 0.2f, 0.3f);
         transform.root.GetComponentInChildren<PlayerPowerups>().DropGasTanks();
-        transform.root.GetComponentInChildren<PlayerMovement>().canTurn = false;
+        transform.root.GetComponentInChildren<PlayerTankPhysics>().canTurn = false;
         transform.root.GetComponentInChildren<PlayerShooting>().isShot = true;
         isInvincible = true;
         anim.SetTrigger("Hit");
@@ -59,7 +59,7 @@ public class PlayerHit : MonoBehaviour
         invincibilityTimer += Time.fixedDeltaTime;
         if (invincibilityTimer > invincibilityDuration - (invincibilityDuration - 1))
         {
-            transform.root.GetComponentInChildren<PlayerMovement>().canTurn = true;
+            transform.root.GetComponentInChildren<PlayerTankPhysics>().canTurn = true;
             transform.root.GetComponentInChildren<PlayerShooting>().isShot = false;
             if (invincibilityTimer > invincibilityDuration)
             {
