@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GroundNormalSampling : MonoBehaviour
@@ -13,16 +14,14 @@ public class GroundNormalSampling : MonoBehaviour
     [Tooltip("Position of the raycast rig relative to the vehicle's origin (x: forward/back, y: up/down)")]
     [SerializeField] private Vector2 rayCastRigPosition = new Vector2(0f, 3f);
     [Tooltip("Size of the raycast rig (x: width, y: depth)")]
-    [SerializeField] private Vector2 rayCastRigSize = new Vector2(3f, 4f);
-    [SerializeField] private bool flipRaycastRigZ = false;
+    [SerializeField] private Vector2 rayCastSamplePolygonSize = new Vector2(3f, 4f);
     [Tooltip("How long the raycasts are")]
     [SerializeField] private float rayCastLength = 6f;
 
-    [Header("Gizmo display settings")]
-    [SerializeField] private ShowGizmoEnum showLocalAxes = ShowGizmoEnum.Never;
-    [SerializeField] private ShowGizmoEnum showForces = ShowGizmoEnum.Always;
+    private const int VERTICES_COUNT = 4;
 
-    private const int RIG_POINT_COUNT = 4;
+    private GroundSample lastResult;
+    
     private Vector3[] rigPoints => new Vector3[]
     {
         // P0
@@ -30,41 +29,42 @@ public class GroundNormalSampling : MonoBehaviour
         // y
         transform.up * rayCastRigPosition.y +
         // z
-        transform.forward * (rayCastRigPosition.x + rayCastRigSize.y / (flipRaycastRigZ ? -2f : 2f)) +
+        transform.forward * (rayCastRigPosition.x + rayCastSamplePolygonSize.y * .5f) +
         // x
-        transform.right * (rayCastRigSize.x / (flipRaycastRigZ ? -2f : 2f)),
+        transform.right * (rayCastSamplePolygonSize.x * .5f),
         
         // P1
         transform.position +
         // y
         transform.up * rayCastRigPosition.y +
         // z
-        transform.forward * (rayCastRigPosition.x - rayCastRigSize.y / (flipRaycastRigZ ? -2f : 2f)) +
+        transform.forward * (rayCastRigPosition.x - rayCastSamplePolygonSize.y * .5f) +
         // x
-        transform.right * (rayCastRigSize.x / (flipRaycastRigZ ? -2f : 2f)),
+        transform.right * (rayCastSamplePolygonSize.x * .5f),
 
         // P2
         transform.position +
         // y
         transform.up * rayCastRigPosition.y +
         // z
-        transform.forward * (rayCastRigPosition.x - rayCastRigSize.y / (flipRaycastRigZ ? -2f : 2f)) +
+        transform.forward * (rayCastRigPosition.x - rayCastSamplePolygonSize.y * .5f) +
         // x
-        transform.right * (-rayCastRigSize.x / (flipRaycastRigZ ? -2f : 2f)),
+        transform.right * (-rayCastSamplePolygonSize.x * .5f),
 
         // P3
         transform.position +
         // y
         transform.up * rayCastRigPosition.y +
         // z
-        transform.forward * (rayCastRigPosition.x + rayCastRigSize.y / (flipRaycastRigZ ? -2f : 2f)) +
+        transform.forward * (rayCastRigPosition.x + rayCastSamplePolygonSize.y * .5f) +
         // x
-        transform.right * (-rayCastRigSize.x / (flipRaycastRigZ ? -2f : 2f))
+        transform.right * (-rayCastSamplePolygonSize.x * .5f)
     };
 
     public struct GroundSample
     {
         public bool[] DidHits;
+        public Vector3[] SampleVertices;
         public Vector3 Normal;
         public bool IsGrounded;
     }
@@ -72,11 +72,11 @@ public class GroundNormalSampling : MonoBehaviour
     {
         Vector3 groundNormal;
         bool isGrounded;
-        RaycastHit[] hitInfos = new RaycastHit[RIG_POINT_COUNT];
-        Vector3[] rayCastHPs = new Vector3[RIG_POINT_COUNT];
-        bool[] didHits = new bool[RIG_POINT_COUNT];
+        RaycastHit[] hitInfos = new RaycastHit[VERTICES_COUNT];
+        Vector3[] sampleVertices = new Vector3[VERTICES_COUNT];
+        bool[] didHits = new bool[VERTICES_COUNT];
 
-        for (int i = 0; i < RIG_POINT_COUNT; i++)
+        for (int i = 0; i < VERTICES_COUNT; i++)
         {
             didHits[i] = Physics.Raycast(
                 rigPoints[i],
@@ -87,12 +87,12 @@ public class GroundNormalSampling : MonoBehaviour
         }
 
         int hitCount = 0;
-        for (int i = 0; i < RIG_POINT_COUNT; i++)
+        for (int i = 0; i < VERTICES_COUNT; i++)
         {
             if (!didHits[i]) continue;
 
             hitCount++;
-            rayCastHPs[i] = hitInfos[i].point;
+            sampleVertices[i] = hitInfos[i].point;
         }
 
         isGrounded = hitCount >= 2;
@@ -102,28 +102,28 @@ public class GroundNormalSampling : MonoBehaviour
             case 4:
             {
                 Vector3 normalCandidate0 = Vector3.Cross(
-                rayCastHPs[0] - rayCastHPs[1],
-                rayCastHPs[0] - rayCastHPs[3]
+                sampleVertices[0] - sampleVertices[1],
+                sampleVertices[0] - sampleVertices[3]
                 ).normalized;
 
                 Vector3 normalCandidate1 = Vector3.Cross(
-                rayCastHPs[3] - rayCastHPs[0],
-                rayCastHPs[3] - rayCastHPs[2]
+                sampleVertices[3] - sampleVertices[0],
+                sampleVertices[3] - sampleVertices[2]
                 ).normalized;
 
-                if (Vector3.Dot(rayCastHPs[0] - rayCastHPs[2], normalCandidate0) >= 0)
+                if (Vector3.Dot(sampleVertices[0] - sampleVertices[2], normalCandidate0) >= 0)
                 {
                     Vector3 mirrorNormal = Vector3.Cross(
-                        rayCastHPs[2] - rayCastHPs[3],
-                        rayCastHPs[2] - rayCastHPs[1]
+                        sampleVertices[2] - sampleVertices[3],
+                        sampleVertices[2] - sampleVertices[1]
                     ).normalized;
                     groundNormal = (normalCandidate0 + mirrorNormal).normalized;
                 }
                 else
                 {
                     Vector3 mirrorNormal = Vector3.Cross(
-                        rayCastHPs[1] - rayCastHPs[2],
-                        rayCastHPs[1] - rayCastHPs[0]
+                        sampleVertices[1] - sampleVertices[2],
+                        sampleVertices[1] - sampleVertices[0]
                     ).normalized;
                     groundNormal = (normalCandidate1 + mirrorNormal).normalized;
                 }
@@ -133,11 +133,11 @@ public class GroundNormalSampling : MonoBehaviour
                 Vector3[] points = new Vector3[3];
                 int pointI = 0;
 
-                for (int i = 0; i < RIG_POINT_COUNT; i++)
+                for (int i = 0; i < VERTICES_COUNT; i++)
                 {
                     if(!didHits[i]) continue;
 
-                    points[pointI++] = rayCastHPs[i];
+                    points[pointI++] = sampleVertices[i];
                 }
 
                 groundNormal = Vector3.Cross(
@@ -151,12 +151,16 @@ public class GroundNormalSampling : MonoBehaviour
             } break;
         }
 
-        return new GroundSample
+        GroundSample result = new GroundSample
         {
             DidHits = didHits,
+            SampleVertices = sampleVertices,
             Normal = groundNormal,
             IsGrounded = isGrounded
         };
+
+        lastResult = result;
+        return result;
     }
 
     #region Debug
@@ -203,11 +207,11 @@ public class GroundNormalSampling : MonoBehaviour
 
         List<Vector3> points = new List<Vector3>();
         Vector3 sum = Vector3.zero;
-        for (int i = 0; i < RIG_POINT_COUNT; i++)
+        for (int i = 0; i < VERTICES_COUNT; i++)
         {
-            if (!didHits[i]) continue;
-            points.Add(rayCastHPs[i]);
-            sum += rayCastHPs[i];
+            if (!lastResult.DidHits[i]) continue;
+            points.Add(lastResult.SampleVertices[i]);
+            sum += lastResult.SampleVertices[i];
         }
 
         Gizmos.DrawLineStrip(points.ToArray(), true);
@@ -217,7 +221,7 @@ public class GroundNormalSampling : MonoBehaviour
         // );
         Gizmos.DrawLine(
             sum / points.Count,
-            sum / points.Count + groundNormal * 2f
+            sum / points.Count + lastResult.Normal * 2f
         );
     }
     #endregion

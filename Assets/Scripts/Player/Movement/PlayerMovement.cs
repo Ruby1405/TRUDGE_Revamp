@@ -22,45 +22,60 @@ public class PlayerMovement : MonoBehaviour
     [HideInInspector] public float externalTopSpeedModifier = 1f;
     [SerializeField] private float baseAcceleration = 50f;
     [HideInInspector] public float AccelerationGasModifier = 1f;
+    
     [Tooltip("Curve to modify acceleration based on current speed")]
     [SerializeField] private AnimationCurve accelerationOverSpeedModifier = AnimationCurve.Linear(0f, 1f, 1f, 1f);
     [SerializeField][Range(0f, 1f)] private float inAirAccelerationModifier = 0.1f;
     [HideInInspector] public bool externalIgnoreInAirAccelerationModifier = false;
     [HideInInspector] public float externalAccelerationModifier = 1f;
     [SerializeField] private float baseTurningSpeed = 3f;
+    
     [Tooltip("Curve to modify turning speed based on current speed")]
     [SerializeField] private AnimationCurve turningSpeedOverSpeedModifier = AnimationCurve.Linear(0f, 1f, 1f, 1f);
     [SerializeField][Range(0f, 1f)] private float inAirTurningModifier = 0.1f;
+    
     [Tooltip("If true, current speed will be calculated from absolute velocity rather than forward velocity. (Does not affect top speed clamping)")]
     [SerializeField] private bool baseSpeedOnAbsoluteVelocity = false;
+    
     [Tooltip("Curve to modify tank roll based on sideways speed (x = speed/topSpeed, y = degrees)")]
     [SerializeField] private AnimationCurve rollOverSidewaysSpeed = AnimationCurve.Linear(0f, 0f, 1f, 10f);
+    
     [Header("Friction")]
+    
     [Tooltip("The maximum friction acting sideways on the vehicle")]
     [SerializeField] private float maxSidewaysFriction = 10f;
+    
     // [Tooltip("Curve to modify sideways friction based on sideways velocity")]
     // [SerializeField] private AnimationCurve sidewaysFrictionOverSpeedModifier = AnimationCurve.Linear(0f, 1f, 1f, 1f);
     [Tooltip("The required directional velocity required to reach max friction")]
     [SerializeField] private float velocityForMaxSidewaysFriction = 30f;
+    
     [Tooltip("The maximum friction acting forward or backwards on the vehicle when the vehicle is not accelerating against the friction direction")]
     [SerializeField] private float maxForwardFriction = 10f;
     // [Tooltip("Curve to modify forward friction based on forward velocity")]
     // [SerializeField] private AnimationCurve forwardFrictionOverSpeedModifier = AnimationCurve.Linear(0f, 1f, 1f, 1f);
     [Tooltip("The required directional velocity required to reach max friction")]
     [SerializeField] private float velocityForMaxForwardFriction = 30f;
+    
     [Header("Uprighting")]
+    
     [Tooltip("How fast the vehicle uprights itself when on the ground")]
     [SerializeField] private float onGroundUprightingSpeed = 5f;
+    
     [Tooltip("How fast the vehicle uprights itself when in the air")]
     [SerializeField] private float inAirUprightingSpeed = 1f;
+    
     [Tooltip("Bellow this y level tank will slip around :)")]
     [SerializeField] private float iceYLevel = -3f;
     #endregion
+    
+    [Header("Gizmo display settings")]
+    [SerializeField] private ShowGizmoEnum showLocalAxes = ShowGizmoEnum.Never;
+    [SerializeField] private ShowGizmoEnum showForces = ShowGizmoEnum.Always;
 
     #region Public methods
     [HideInInspector]public bool canTurn = true;
     public float GetTopSpeed(bool netTopSpeed) => netTopSpeed? topSpeed * externalTopSpeedModifier : topSpeed;
-    public Vector3 GetGroundNormal() => groundNormal;
     public float GetCurrentSpeed(bool absolute = false) =>
         absolute ?
             rb.linearVelocity.magnitude :
@@ -155,7 +170,7 @@ public class PlayerMovement : MonoBehaviour
             // Direction
             rotationRoot.forward *
             // Input
-            moveInputVector.y *
+            (moveInputVector.y *
             // Base acceleration
             baseAcceleration * 
             //Gas tanks
@@ -170,13 +185,13 @@ public class PlayerMovement : MonoBehaviour
             (isGrounded || externalIgnoreInAirAccelerationModifier ? 1f : inAirAccelerationModifier) *
             // External modifier
             externalAccelerationModifier,
-            ForceMode.Acceleration
+            ForceMode.Acceleration)
         );
 
         // Max speed clamp
         if (rb.linearVelocity.magnitude != 0 && rb.linearVelocity.magnitude > topSpeed * externalTopSpeedModifier)
         {
-            rb.linearVelocity = rb.linearVelocity.normalized * topSpeed * externalTopSpeedModifier;
+            rb.linearVelocity = rb.linearVelocity.normalized * (topSpeed * externalTopSpeedModifier);
         }
     }
     private void ProcessFriction()
