@@ -7,6 +7,7 @@ public class PlayerMovement : MonoBehaviour
     #region Component refs
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Transform rotationRoot;
+    [SerializeField] private GroundNormalSampling groundNormalSampling;
     #endregion
 
     #region Input vars
@@ -73,6 +74,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private ShowGizmoEnum showLocalAxes = ShowGizmoEnum.Never;
     [SerializeField] private ShowGizmoEnum showForces = ShowGizmoEnum.Always;
 
+    private GroundNormalSampling.GroundSample groundSample;
+
     #region Public methods
     [HideInInspector]public bool canTurn = true;
     public float GetTopSpeed(bool netTopSpeed) => netTopSpeed? topSpeed * externalTopSpeedModifier : topSpeed;
@@ -108,6 +111,7 @@ public class PlayerMovement : MonoBehaviour
     public void FixedUpdate()
     {
         // ProcessRayCasts();
+        groundSample = groundNormalSampling.Sample();
         ProcessAnimation();
         ProcessMovement();
         ProcessFriction();
@@ -122,24 +126,24 @@ public class PlayerMovement : MonoBehaviour
         float sign = Mathf.Sign(sidewaysSpeed);
         float t = Mathf.Abs(sidewaysSpeed) / topSpeed;
         float roll = rollOverSidewaysSpeed.Evaluate(t) * -sign;
-        groundNormal = Quaternion.AngleAxis(roll, Vector3.Cross(transform.right, groundNormal)) * groundNormal;
+        Vector3 localUp = Quaternion.AngleAxis(roll, Vector3.Cross(transform.right, groundSample.Normal)) * groundSample.Normal;
 
         // Align vehicle to ground normal
         rotationRoot.rotation = Quaternion.Slerp(
             rotationRoot.rotation,
-            Quaternion.FromToRotation(Vector3.up, groundNormal) * Quaternion.LookRotation(transform.forward),
-            Time.fixedDeltaTime * (isGrounded ? onGroundUprightingSpeed : inAirUprightingSpeed)
+            Quaternion.FromToRotation(Vector3.up, localUp) * Quaternion.LookRotation(transform.forward),
+            Time.fixedDeltaTime * (groundSample.IsGrounded ? onGroundUprightingSpeed : inAirUprightingSpeed)
         );
 
         // Move vehicle up if too low (avoid clipping)
         int groPoiCount = 0;
         float groundHeight = 0;
-        for (int i = 0; i < RIG_POINT_COUNT; i++)
+        for (int i = 0; i < GroundNormalSampling.VERTICES_COUNT; i++)
         {
-            if (!didHits[i]) continue;
+            if (!groundSample.DidHits[i]) continue;
 
             groPoiCount++;
-            groundHeight += rayCastHPs[i].y;
+            groundHeight += groundSample.SampleVertices[i].y;
         }
         groundHeight = groundHeight/groPoiCount - transform.position.y;
         if (groundHeight >= 0)
@@ -160,7 +164,7 @@ public class PlayerMovement : MonoBehaviour
                     Vector3.Dot(rb.linearVelocity, rotationRoot.forward) / topSpeed
             ) *
             // Air modifier
-            (isGrounded ? 1f : inAirTurningModifier) * 
+            (groundSample.IsGrounded ? 1f : inAirTurningModifier) * 
             Mathf.Rad2Deg * Time.fixedDeltaTime,
         0f ));
         }
@@ -182,10 +186,10 @@ public class PlayerMovement : MonoBehaviour
                     Vector3.Dot(rb.linearVelocity, rotationRoot.forward) / topSpeed
             ) *
             // Air modifier
-            (isGrounded || externalIgnoreInAirAccelerationModifier ? 1f : inAirAccelerationModifier) *
+            (groundSample.IsGrounded || externalIgnoreInAirAccelerationModifier ? 1f : inAirAccelerationModifier) *
             // External modifier
-            externalAccelerationModifier,
-            ForceMode.Acceleration)
+            externalAccelerationModifier),
+            ForceMode.Acceleration
         );
 
         // Max speed clamp
@@ -196,7 +200,7 @@ public class PlayerMovement : MonoBehaviour
     }
     private void ProcessFriction()
     {
-        if (!isGrounded ) return;
+        if (!groundSample.IsGrounded ) return;
         if (rb.transform.position.y < iceYLevel) return;
         // Sideways friction
         float rightVel = Vector3.Dot(rotationRoot.right, rb.linearVelocity);
@@ -275,7 +279,7 @@ public class PlayerMovement : MonoBehaviour
             transform.right * Vector3.Dot(rb.linearVelocity, rotationRoot.right) * 0.1f
         );
         
-        if (isGrounded)
+        if (groundSample.IsGrounded)
         {
             Gizmos.color = Color.cyan;
             float rightVel = Vector3.Dot(rotationRoot.right, rb.linearVelocity);

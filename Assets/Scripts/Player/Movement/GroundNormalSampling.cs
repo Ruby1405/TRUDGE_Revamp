@@ -18,7 +18,7 @@ public class GroundNormalSampling : MonoBehaviour
     [Tooltip("How long the raycasts are")]
     [SerializeField] private float rayCastLength = 6f;
 
-    private const int VERTICES_COUNT = 4;
+    public const int VERTICES_COUNT = 4;
 
     private GroundSample lastResult;
     
@@ -68,7 +68,7 @@ public class GroundNormalSampling : MonoBehaviour
         public Vector3 Normal;
         public bool IsGrounded;
     }
-    private GroundSample ProcessRayCasts()
+    public GroundSample Sample()
     {
         Vector3 groundNormal;
         bool isGrounded;

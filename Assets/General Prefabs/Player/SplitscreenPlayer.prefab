@@ -116,6 +116,7 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -252,6 +253,7 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -1066,6 +1068,7 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -1651,17 +1654,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: 8035972993285117548}
   rotationRoot: {fileID: 9156989860318698681}
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  rayCastRigPosition: {x: 0, y: 6}
-  rayCastRigSize: {x: 9, y: 9}
-  flipRaycastRigZ: 0
-  rayCastLength: 12
-  showRig: 1
-  showGroundSample: 1
-  showLocalAxes: 0
-  showForces: 0
+  groundNormalSampling: {fileID: 4293603018282143695}
   topSpeed: 90
   externalTopSpeedModifier: 1
   baseAcceleration: 25
@@ -1751,6 +1744,8 @@ MonoBehaviour:
   onGroundUprightingSpeed: 5
   inAirUprightingSpeed: 1
   iceYLevel: -403
+  showLocalAxes: 0
+  showForces: 0
   canTurn: 1
 --- !u!54 &8035972993285117548
 Rigidbody:
@@ -2676,6 +2671,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -2913,6 +2909,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -3137,6 +3134,7 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -3214,6 +3212,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b167f4bde28427248a29e4ed7fc16b4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  showRig: 1
+  showGroundSample: 1
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  rayCastRigPosition: {x: 0, y: 6}
+  rayCastSamplePolygonSize: {x: 9, y: 9}
+  rayCastLength: 12
 --- !u!1 &8418072827499804517
 GameObject:
   m_ObjectHideFlags: 0
