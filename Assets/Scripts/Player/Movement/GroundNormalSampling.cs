@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -20,7 +21,13 @@ public class GroundNormalSampling : MonoBehaviour
 
     public const int VERTICES_COUNT = 4;
 
-    private GroundSample lastResult;
+    private GroundSample lastResult = new GroundSample()
+    {
+        DidHits = new bool[VERTICES_COUNT],
+        SampleVertices = new Vector3[VERTICES_COUNT],
+        Normal = Vector3.up,
+        IsGrounded = false
+    };
     
     private Vector3[] rigPoints => new Vector3[]
     {
@@ -202,12 +209,13 @@ public class GroundNormalSampling : MonoBehaviour
     }
     private void DrawGroundSampleGizmos()
     {
+        
         // Draw ground normal
         Gizmos.color = Color.magenta;
 
         List<Vector3> points = new List<Vector3>();
         Vector3 sum = Vector3.zero;
-        for (int i = 0; i < VERTICES_COUNT; i++)
+        for (int i = 0; i < lastResult.DidHits.Length; i++)
         {
             if (!lastResult.DidHits[i]) continue;
             points.Add(lastResult.SampleVertices[i]);

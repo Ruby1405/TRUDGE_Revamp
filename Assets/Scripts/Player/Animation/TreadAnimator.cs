@@ -23,7 +23,7 @@ public class TreadAnimator : MonoBehaviour
     }
     private SkinnedMeshRenderer skinnedMeshRenderer;
     [Header("Texture")]
-    [SerializeField] PlayerTankPhysics playerTankPhysics;
+    [SerializeField] Tankphysics tankPhysics;
     [SerializeField] Rigidbody vehicleRigidBody;
     [SerializeField] float xLocationOverride;
     [SerializeField] bool reverseTextureDirection = false;
@@ -45,7 +45,7 @@ public class TreadAnimator : MonoBehaviour
     void Update()
     {
         // Texture
-        float velocity = playerTankPhysics.GetCurrentSpeed(false);
+        float velocity = tankPhysics.GetCurrentSpeed(false);
         velocity += vehicleRigidBody.angularVelocity.y * xLocationOverride;
         velocity *= Time.deltaTime;
         if (reverseTextureDirection) velocity = - velocity;

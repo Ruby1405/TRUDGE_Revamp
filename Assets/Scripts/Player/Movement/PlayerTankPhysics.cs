@@ -3,12 +3,6 @@ using UnityEngine.InputSystem;
 
 public class PlayerTankPhysics : Tankphysics
 {
-    #region Component refs
-    [SerializeField] private Rigidbody rb;
-    [SerializeField] private Transform rotationRoot;
-    [SerializeField] private GroundNormalSampling groundNormalSampling;
-    #endregion
-
     #region Input vars
     private Vector2 moveInputVector;
     private bool accelerationInput;
@@ -17,10 +11,9 @@ public class PlayerTankPhysics : Tankphysics
     
     #region Movement vars
     [Header("Movement")]
-    [Tooltip("Clamp on absolute velocity magnitude. Set to 0 to disable.")]
-    [SerializeField] private float topSpeed = 100f;
-    [HideInInspector] public float externalTopSpeedModifier = 1f;
+    
     [SerializeField] private float baseAcceleration = 50f;
+    [HideInInspector] public float externalTopSpeedModifier = 1f;
     [HideInInspector] public float AccelerationGasModifier = 1f;
     
     [Tooltip("Curve to modify acceleration based on current speed")]
@@ -36,9 +29,6 @@ public class PlayerTankPhysics : Tankphysics
     
     [Tooltip("If true, current speed will be calculated from absolute velocity rather than forward velocity. (Does not affect top speed clamping)")]
     [SerializeField] private bool baseSpeedOnAbsoluteVelocity = false;
-    
-    [Tooltip("Curve to modify tank roll based on sideways speed (x = speed/topSpeed, y = degrees)")]
-    [SerializeField] private AnimationCurve rollOverSidewaysSpeed = AnimationCurve.Linear(0f, 0f, 1f, 10f);
     
     [Header("Friction")]
     
@@ -57,31 +47,18 @@ public class PlayerTankPhysics : Tankphysics
     [Tooltip("The required directional velocity required to reach max friction")]
     [SerializeField] private float velocityForMaxForwardFriction = 30f;
     
-    [Header("Uprighting")]
-    
-    [Tooltip("How fast the vehicle uprights itself when on the ground")]
-    [SerializeField] private float onGroundUprightingSpeed = 5f;
-    
-    [Tooltip("How fast the vehicle uprights itself when in the air")]
-    [SerializeField] private float inAirUprightingSpeed = 1f;
+    [Header("Ice")]
     
     [Tooltip("Bellow this y level tank will slip around :)")]
     [SerializeField] private float iceYLevel = -3f;
     #endregion
     
     [Header("Gizmo display settings")]
-    [SerializeField] private ShowGizmoEnum showLocalAxes = ShowGizmoEnum.Never;
     [SerializeField] private ShowGizmoEnum showForces = ShowGizmoEnum.Always;
-
-    private GroundNormalSampling.GroundSample groundSample;
-
+    
     #region Public methods
     [HideInInspector]public bool canTurn = true;
     public float GetTopSpeed(bool netTopSpeed) => netTopSpeed? topSpeed * externalTopSpeedModifier : topSpeed;
-    public float GetCurrentSpeed(bool absolute = false) =>
-        absolute ?
-            rb.linearVelocity.magnitude :
-            Vector3.Dot(rb.linearVelocity, rotationRoot.forward);
     #endregion
 
     #region Input
@@ -110,44 +87,12 @@ public class PlayerTankPhysics : Tankphysics
     public override void FixedUpdate()
     {
         base.FixedUpdate();
-        groundSample = groundNormalSampling.Sample();
-        ProcessAnimation();
         ProcessMovement();
         ProcessFriction();
     }
     #endregion
 
     #region Movement
-    private void ProcessAnimation()
-    {
-        // Add roll when drifting
-        float sidewaysSpeed = Vector3.Dot( rb.linearVelocity, rotationRoot.right);
-        float sign = Mathf.Sign(sidewaysSpeed);
-        float t = Mathf.Abs(sidewaysSpeed) / topSpeed;
-        float roll = rollOverSidewaysSpeed.Evaluate(t) * -sign;
-        Vector3 localUp = Quaternion.AngleAxis(roll, Vector3.Cross(transform.right, groundSample.Normal)) * groundSample.Normal;
-
-        // Align vehicle to ground normal
-        rotationRoot.rotation = Quaternion.Slerp(
-            rotationRoot.rotation,
-            Quaternion.FromToRotation(Vector3.up, localUp) * Quaternion.LookRotation(transform.forward),
-            Time.fixedDeltaTime * (groundSample.IsGrounded ? onGroundUprightingSpeed : inAirUprightingSpeed)
-        );
-
-        // Move vehicle up if too low (avoid clipping)
-        int groPoiCount = 0;
-        float groundHeight = 0;
-        for (int i = 0; i < GroundNormalSampling.VERTICES_COUNT; i++)
-        {
-            if (!groundSample.DidHits[i]) continue;
-
-            groPoiCount++;
-            groundHeight += groundSample.SampleVertices[i].y;
-        }
-        groundHeight = groundHeight/groPoiCount - transform.position.y;
-        if (groundHeight >= 0)
-            rotationRoot.localPosition = new Vector3(0,Mathf.Lerp(rotationRoot.localPosition.y,groundHeight,Time.deltaTime*5),0);
-    }
     private void ProcessMovement()
     {
         // Turning
@@ -230,38 +175,15 @@ public class PlayerTankPhysics : Tankphysics
     #endregion
 
     #region Debug
-    public void OnDrawGizmos()
+    public override void OnDrawGizmos()
     {
-        if (showLocalAxes == ShowGizmoEnum.Always) DrawLocalAxesGizmos();
+        base.OnDrawGizmos();
         if (showForces == ShowGizmoEnum.Always) DrawForces();
     }
-    public void OnDrawGizmosSelected()
+    public override void OnDrawGizmosSelected()
     {
-        if (showLocalAxes == ShowGizmoEnum.Selected) DrawLocalAxesGizmos();
+        base.OnDrawGizmosSelected();
         if (showForces == ShowGizmoEnum.Selected) DrawForces();
-    }
-    private void DrawLocalAxesGizmos()
-    {
-        // Draw rotated up
-        Gizmos.color = Color.green;
-        Gizmos.DrawLine(
-            transform.position,
-            transform.position + rotationRoot.up * 5f
-        );
-
-        // Draw rotated forward
-        Gizmos.color = Color.blue;
-        Gizmos.DrawLine(
-            transform.position,
-            transform.position + rotationRoot.forward * 5f
-        );
-
-        // Draw rotated right
-        Gizmos.color = Color.red;
-        Gizmos.DrawLine(
-            transform.position,
-            transform.position + rotationRoot.right * 5f
-        );
     }
     private void DrawForces()
     {

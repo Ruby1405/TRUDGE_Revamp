@@ -1656,8 +1656,35 @@ MonoBehaviour:
   rotationRoot: {fileID: 9156989860318698681}
   groundNormalSampling: {fileID: 4293603018282143695}
   topSpeed: 90
-  externalTopSpeedModifier: 1
+  rollOverSidewaysSpeed:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 10
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 10
+      inSlope: 10
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  onGroundUprightingSpeed: 5
+  inAirUprightingSpeed: 1
+  showLocalAxes: 1
   baseAcceleration: 25
+  externalTopSpeedModifier: 1
   AccelerationGasModifier: 1
   accelerationOverSpeedModifier:
     serializedVersion: 2
@@ -1713,39 +1740,12 @@ MonoBehaviour:
     m_RotationOrder: 4
   inAirTurningModifier: 0.25
   baseSpeedOnAbsoluteVelocity: 0
-  rollOverSidewaysSpeed:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 10
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 10
-      inSlope: 10
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
   maxSidewaysFriction: 60
   velocityForMaxSidewaysFriction: 50
   maxForwardFriction: 50
   velocityForMaxForwardFriction: 50
-  onGroundUprightingSpeed: 5
-  inAirUprightingSpeed: 1
   iceYLevel: -403
-  showLocalAxes: 0
-  showForces: 0
+  showForces: 1
   canTurn: 1
 --- !u!54 &8035972993285117548
 Rigidbody:

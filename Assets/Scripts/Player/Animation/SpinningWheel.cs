@@ -2,14 +2,14 @@ using UnityEngine;
 
 public class SpinningWheel : MonoBehaviour
 {
-    [SerializeField] PlayerTankPhysics playerTankPhysics;
+    [SerializeField] Tankphysics tankPhysics;
     [SerializeField] Rigidbody vehicleRigidBody;
     [SerializeField] float wheelRadius;
     [SerializeField] float xLocationOverride;
 
     void Update()
     {
-        float velocity = playerTankPhysics.GetCurrentSpeed(false);
+        float velocity = tankPhysics.GetCurrentSpeed(false);
         velocity += vehicleRigidBody.angularVelocity.y * xLocationOverride;
         velocity *= Time.deltaTime;
         float wheelCircumference = wheelRadius * 2 * Mathf.PI;
