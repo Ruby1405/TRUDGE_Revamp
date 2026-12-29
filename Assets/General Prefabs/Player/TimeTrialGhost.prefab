@@ -65,9 +65,9 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 717826124362865046, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 2653829859671603160}
     - target: {fileID: 717826124362865046, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
       propertyPath: playerMovement
       value: 
@@ -93,9 +93,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1392397127113297435, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 2653829859671603160}
     - target: {fileID: 1392397127113297435, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
       propertyPath: playerMovement
       value: 
@@ -333,17 +333,17 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3642688884185762028, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 2653829859671603160}
     - target: {fileID: 3642688884185762028, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3697388016538038544, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 2653829859671603160}
     - target: {fileID: 3697388016538038544, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
       propertyPath: playerMovement
       value: 
@@ -365,9 +365,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 8a90f67f7269f9148bccda7998675c3d, type: 2}
     - target: {fileID: 3882814345574594568, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 2653829859671603160}
     - target: {fileID: 3882814345574594568, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
       propertyPath: playerMovement
       value: 
@@ -393,9 +393,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4190044599378230496, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 2653829859671603160}
     - target: {fileID: 4190044599378230496, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
       propertyPath: playerMovement
       value: 
@@ -413,9 +413,9 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4277115946754533648, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 2653829859671603160}
     - target: {fileID: 4277115946754533648, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
       propertyPath: playerMovement
       value: 
@@ -457,9 +457,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 8a90f67f7269f9148bccda7998675c3d, type: 2}
     - target: {fileID: 4801639625392381360, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 2653829859671603160}
     - target: {fileID: 4801639625392381360, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
       propertyPath: playerMovement
       value: 
@@ -537,9 +537,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 8a90f67f7269f9148bccda7998675c3d, type: 2}
     - target: {fileID: 5361964497202009861, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 2653829859671603160}
     - target: {fileID: 5361964497202009861, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
       propertyPath: playerMovement
       value: 
@@ -605,9 +605,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6269538491173693685, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 2653829859671603160}
     - target: {fileID: 6269538491173693685, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
       propertyPath: playerMovement
       value: 
@@ -661,9 +661,9 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7428709506786229437, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 2653829859671603160}
     - target: {fileID: 7428709506786229437, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
       propertyPath: playerMovement
       value: 
@@ -691,10 +691,6 @@ PrefabInstance:
     - target: {fileID: 8035972993285117548, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
       propertyPath: m_Drag
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8035972993285117548, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
-      propertyPath: m_Constraints
-      value: 112
       objectReference: {fileID: 0}
     - target: {fileID: 8035972993285117548, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
       propertyPath: m_IsKinematic
@@ -745,9 +741,9 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8920243155621362455, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+      propertyPath: tankPhysics
+      value: 
+      objectReference: {fileID: 2653829859671603160}
     - target: {fileID: 8920243155621362455, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
       propertyPath: playerMovement
       value: 
@@ -810,14 +806,70 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4523023332637477557, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 2653829859671603160}
+    - targetCorrespondingSourceObject: {fileID: 4523023332637477557, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6577835250385461232}
   m_SourcePrefab: {fileID: 100100000, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
+--- !u!54 &39786105774839483 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 8035972993285117548, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
+  m_PrefabInstance: {fileID: 8000886205192388823}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1161069297699036270 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9156989860318698681, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
+  m_PrefabInstance: {fileID: 8000886205192388823}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &5894607581212166754 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4523023332637477557, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
   m_PrefabInstance: {fileID: 8000886205192388823}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2653829859671603160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5894607581212166754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38bdb44f4b710064cb50da53414d868d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 39786105774839483}
+  rotationRoot: {fileID: 1161069297699036270}
+  groundNormalSampling: {fileID: 6097076400086339352}
+  topSpeed: 100
+  rollOverSidewaysSpeed:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 10
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 10
+      inSlope: 10
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  onGroundUprightingSpeed: 5
+  inAirUprightingSpeed: 1
+  showLocalAxes: 0
 --- !u!114 &6577835250385461232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -831,3 +883,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isReplaying: 0
+--- !u!114 &6097076400086339352 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4293603018282143695, guid: 2545be91ea8d57c47885cb7fab56a39a, type: 3}
+  m_PrefabInstance: {fileID: 8000886205192388823}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b167f4bde28427248a29e4ed7fc16b4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
